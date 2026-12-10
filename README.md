@@ -1,4 +1,4 @@
-# Passable Leaves Retro
+# Passable Leaves
 
 Passable leaves for Minecraft 1.7.10 on the GT New Horizons stack.
 

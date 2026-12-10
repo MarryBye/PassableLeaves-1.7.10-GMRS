@@ -1,4 +1,4 @@
-package com.marrybye.passableleavesretro.common;
+package com.marrybye.passableleaves.common;
 
 import java.util.WeakHashMap;
 
@@ -12,7 +12,7 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 
-import com.marrybye.passableleavesretro.Config;
+import com.marrybye.passableleaves.Config;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 

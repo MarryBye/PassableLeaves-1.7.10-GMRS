@@ -1,4 +1,4 @@
-package com.marrybye.passableleavesretro.core;
+package com.marrybye.passableleaves.core;
 
 import net.minecraft.launchwrapper.IClassTransformer;
 
@@ -41,7 +41,7 @@ public class PassableLeavesTransformer implements IClassTransformer {
     private static final String COLLISION_SRG = "func_149668_a";
     private static final String COLLISION_DESC = "(Lnet/minecraft/world/World;III)Lnet/minecraft/util/AxisAlignedBB;";
 
-    private static final String HOOK_OWNER = "com/marrybye/passableleavesretro/common/PassableLeavesHooks";
+    private static final String HOOK_OWNER = "com/marrybye/passableleaves/common/PassableLeavesHooks";
     private static final String HOOK_NAME = "isPassable";
     private static final String HOOK_DESC = "(Lnet/minecraft/block/Block;)Z";
 
@@ -64,12 +64,12 @@ public class PassableLeavesTransformer implements IClassTransformer {
             }
             injectPassableReturn(method);
             patched = true;
-            System.out.println("[PassableLeavesRetro] Patched " + method.name + method.desc + " in " + transformedName);
+            System.out.println("[PassableLeaves] Patched " + method.name + method.desc + " in " + transformedName);
         }
 
         if (!patched) {
             System.out.println(
-                "[PassableLeavesRetro] WARNING: collision method not found in " + transformedName
+                "[PassableLeaves] WARNING: collision method not found in " + transformedName
                     + " - leaves will keep their collision box!");
             return basicClass;
         }

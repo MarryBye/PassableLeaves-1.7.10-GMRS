@@ -1,4 +1,4 @@
-package com.marrybye.passableleavesretro;
+package com.marrybye.passableleaves;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -11,19 +11,19 @@ import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
 
 @Mod(
-    modid = PassableLeavesRetro.MODID,
+    modid = PassableLeaves.MODID,
     version = Tags.VERSION,
-    name = PassableLeavesRetro.NAME,
+    name = PassableLeaves.NAME,
     acceptedMinecraftVersions = "[1.7.10]")
-public class PassableLeavesRetro {
+public class PassableLeaves {
 
-    public static final String MODID = "passableleavesretro";
-    public static final String NAME = "Passable Leaves Retro GMRS";
+    public static final String MODID = "passableleaves";
+    public static final String NAME = "Passable Leaves";
     public static final Logger LOG = LogManager.getLogger(MODID);
 
     @SidedProxy(
-        clientSide = "com.marrybye.passableleavesretro.ClientProxy",
-        serverSide = "com.marrybye.passableleavesretro.CommonProxy")
+        clientSide = "com.marrybye.passableleaves.ClientProxy",
+        serverSide = "com.marrybye.passableleaves.CommonProxy")
     public static CommonProxy proxy;
 
     @Mod.EventHandler

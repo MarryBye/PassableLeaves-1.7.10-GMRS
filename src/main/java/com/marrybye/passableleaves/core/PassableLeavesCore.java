@@ -1,4 +1,4 @@
-package com.marrybye.passableleavesretro.core;
+package com.marrybye.passableleaves.core;
 
 import java.util.Map;
 
@@ -17,15 +17,15 @@ import cpw.mods.fml.relauncher.IFMLLoadingPlugin.TransformerExclusions;
  * must load before the transform pipeline is fully set up. Everything under {@code common} (including the hook the
  * injected bytecode calls) is intentionally left transformable so it is remapped normally.
  */
-@Name("PassableLeavesRetroCore")
+@Name("PassableLeavesCore")
 @MCVersion("1.7.10")
 @SortingIndex(1001) // run AFTER FML's deobfuscation transformer (1000) so we match already-mapped names
-@TransformerExclusions({ "com.marrybye.passableleavesretro.core" })
+@TransformerExclusions({ "com.marrybye.passableleaves.core" })
 public class PassableLeavesCore implements IFMLLoadingPlugin {
 
     @Override
     public String[] getASMTransformerClass() {
-        return new String[] { "com.marrybye.passableleavesretro.core.PassableLeavesTransformer" };
+        return new String[] { "com.marrybye.passableleaves.core.PassableLeavesTransformer" };
     }
 
     @Override

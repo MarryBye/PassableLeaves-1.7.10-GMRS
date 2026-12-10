@@ -1,8 +1,8 @@
-package com.marrybye.passableleavesretro;
+package com.marrybye.passableleaves;
 
 import net.minecraftforge.common.MinecraftForge;
 
-import com.marrybye.passableleavesretro.common.LeafBehaviorHandler;
+import com.marrybye.passableleaves.common.LeafBehaviorHandler;
 
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
@@ -20,7 +20,7 @@ public class CommonProxy {
     // (The coremod that strips leaf collision is loaded separately, before Forge, by the FML core plugin.)
     public void init(FMLInitializationEvent event) {
         MinecraftForge.EVENT_BUS.register(new LeafBehaviorHandler());
-        PassableLeavesRetro.LOG.info("Passable Leaves Retro: leaf behaviour handler registered.");
+        PassableLeaves.LOG.info("Passable Leaves: leaf behaviour handler registered.");
     }
 
     public void postInit(FMLPostInitializationEvent event) {}

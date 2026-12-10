@@ -1,4 +1,4 @@
-package com.marrybye.passableleavesretro;
+package com.marrybye.passableleaves;
 
 public class ClientProxy extends CommonProxy {
 

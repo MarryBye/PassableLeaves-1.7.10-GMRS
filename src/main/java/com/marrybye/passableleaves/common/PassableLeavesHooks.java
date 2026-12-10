@@ -1,9 +1,9 @@
-package com.marrybye.passableleavesretro.common;
+package com.marrybye.passableleaves.common;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 
-import com.marrybye.passableleavesretro.Config;
+import com.marrybye.passableleaves.Config;
 
 /**
  * Runtime hook invoked from bytecode injected into {@code net.minecraft.block.Block#getCollisionBoundingBoxFromPool}.
