@@ -14,7 +14,7 @@
 		"screenshots": [],
 		"parent": "",
 		"requiredMods": ["gtnhlib", "hodgepodge", "angelica", "lwjgl3ify"],
-		"dependencies": [],
+		"dependencies": ["configui"],
 		"dependants": [],
 		"useDependencyInformation": false
 	}]

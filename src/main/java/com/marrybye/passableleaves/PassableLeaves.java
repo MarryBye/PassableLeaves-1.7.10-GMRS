@@ -14,6 +14,7 @@ import cpw.mods.fml.common.event.FMLServerStartingEvent;
     modid = PassableLeaves.MODID,
     version = Tags.VERSION,
     name = PassableLeaves.NAME,
+    guiFactory = "com.marrybye.passableleaves.client.PassableGuiFactory",
     acceptedMinecraftVersions = "[1.7.10]")
 public class PassableLeaves {
 
