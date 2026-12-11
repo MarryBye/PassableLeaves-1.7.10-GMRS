@@ -113,6 +113,5 @@ public class PassableConfigProvider implements ConfigScreenProvider {
             0.01F);
 
         builder.onSave(Config::save);
-        builder.onReset(Config::save);
     }
 }
