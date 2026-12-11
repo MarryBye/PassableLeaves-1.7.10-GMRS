@@ -13,8 +13,8 @@
 		"logoFile": "",
 		"screenshots": [],
 		"parent": "",
-		"requiredMods": ["gtnhlib", "hodgepodge", "angelica", "lwjgl3ify"],
-		"dependencies": ["configui"],
+		"requiredMods": ["gtnhlib", "hodgepodge", "angelica", "lwjgl3ify", "configui"],
+		"dependencies": [],
 		"dependants": [],
 		"useDependencyInformation": false
 	}]
