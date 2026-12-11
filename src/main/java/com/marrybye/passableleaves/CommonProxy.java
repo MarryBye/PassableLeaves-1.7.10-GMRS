@@ -17,7 +17,7 @@ public class CommonProxy {
     }
 
     // init: register the handler that slows/cushions entities and plays footstep sounds in leaves.
-    // (The coremod that strips leaf collision is loaded separately, before Forge, by the FML core plugin.)
+    // (The mixin that strips leaf collision is applied by UniMixins before Forge starts.)
     public void init(FMLInitializationEvent event) {
         MinecraftForge.EVENT_BUS.register(new LeafBehaviorHandler());
         PassableLeaves.LOG.info("Passable Leaves: leaf behaviour handler registered.");
