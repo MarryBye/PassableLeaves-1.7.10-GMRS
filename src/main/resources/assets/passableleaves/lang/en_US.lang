@@ -20,3 +20,6 @@ config.passableleaves.soundPitch=Footstep Pitch
 config.passableleaves.soundPitch.tooltip=Pitch of the grass footstep sound.
 config.passableleaves.moveThreshold=Movement Threshold
 config.passableleaves.moveThreshold.tooltip=Minimum horizontal speed required to play the footstep sound.
+
+config.passableleaves.debugLogging=Debug Logging
+config.passableleaves.debugLogging.tooltip=Write diagnostic messages to the log (off by default).

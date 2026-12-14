@@ -10,6 +10,8 @@ public class Config {
 
     /** Master switch. When true, leaves lose their collision box and slow/cushion entities. */
     public static boolean enabled = true;
+    /** Write diagnostic messages to the log (off by default). */
+    public static boolean debugLogging = false;
 
     /** Horizontal motion multiplier applied every tick an entity is inside leaves (0..1, lower = slower). */
     public static double horizontalDamping = 0.6D;
@@ -43,6 +45,11 @@ public class Config {
             Configuration.CATEGORY_GENERAL,
             enabled,
             "Master switch. When true, leaves lose collision and slow/cushion entities.");
+        debugLogging = configuration.getBoolean(
+            "debugLogging",
+            Configuration.CATEGORY_GENERAL,
+            debugLogging,
+            "Write diagnostic messages to the log (off by default).");
 
         horizontalDamping = configuration
             .get(
@@ -116,6 +123,9 @@ public class Config {
 
         configuration.get(Configuration.CATEGORY_GENERAL, "enabled", true, "Master switch.")
             .set(enabled);
+        configuration
+            .get(Configuration.CATEGORY_GENERAL, "debugLogging", false, "Write diagnostic messages to the log.")
+            .set(debugLogging);
         configuration.get(Configuration.CATEGORY_GENERAL, "horizontalDamping", 0.6D, "Horizontal damping.")
             .set(horizontalDamping);
         configuration.get(Configuration.CATEGORY_GENERAL, "verticalDamping", 0.6D, "Vertical damping.")

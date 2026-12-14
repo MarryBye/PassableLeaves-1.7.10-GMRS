@@ -29,6 +29,13 @@ public class PassableConfigProvider implements ConfigScreenProvider {
             () -> Config.enabled,
             value -> Config.enabled = value,
             true);
+        builder.bool(
+            general,
+            "config.passableleaves.debugLogging",
+            "config.passableleaves.debugLogging.tooltip",
+            () -> Config.debugLogging,
+            value -> Config.debugLogging = value,
+            false);
 
         ConfigCategory feel = builder.category("feel", "config.passableleaves.category.feel", UiIcons.FEATHER);
         builder.decimal(
