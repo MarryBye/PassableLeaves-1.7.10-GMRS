@@ -16,7 +16,7 @@ import cpw.mods.fml.common.event.FMLServerStartingEvent;
     name = PassableLeaves.NAME,
     guiFactory = "com.marrybye.passableleaves.client.PassableGuiFactory",
     acceptedMinecraftVersions = "[1.7.10]",
-    dependencies = "required-after:gtnhlib@[0.12.17,);required-after:configui;required-after:unimixins")
+    dependencies = "required-after:gtnhlib@[0.12.17,);required-after:mbui;required-after:unimixins")
 public class PassableLeaves {
 
     public static final String MODID = "passableleaves";

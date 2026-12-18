@@ -1,13 +1,13 @@
 package com.marrybye.passableleaves.client;
 
-import com.marrybye.configui.api.ConfigCategory;
-import com.marrybye.configui.api.ConfigScreenBuilder;
-import com.marrybye.configui.api.ConfigScreenProvider;
-import com.marrybye.configui.ui.UiIcons;
+import com.marrybye.mbui.api.MbConfigCategory;
+import com.marrybye.mbui.api.MbConfigScreenBuilder;
+import com.marrybye.mbui.api.MbConfigScreenProvider;
+import com.marrybye.mbui.ui.UiIcons;
 import com.marrybye.passableleaves.Config;
 import com.marrybye.passableleaves.PassableLeaves;
 
-public class PassableConfigProvider implements ConfigScreenProvider {
+public class PassableConfigProvider implements MbConfigScreenProvider {
 
     @Override
     public String getModId() {
@@ -20,8 +20,9 @@ public class PassableConfigProvider implements ConfigScreenProvider {
     }
 
     @Override
-    public void build(ConfigScreenBuilder builder) {
-        ConfigCategory general = builder.category("general", "config.passableleaves.category.general", UiIcons.LEAVES);
+    public void build(MbConfigScreenBuilder builder) {
+        MbConfigCategory general = builder
+            .category("general", "config.passableleaves.category.general", UiIcons.LEAVES);
         builder.bool(
             general,
             "config.passableleaves.enabled",
@@ -37,7 +38,7 @@ public class PassableConfigProvider implements ConfigScreenProvider {
             value -> Config.debugLogging = value,
             false);
 
-        ConfigCategory feel = builder.category("feel", "config.passableleaves.category.feel", UiIcons.FEATHER);
+        MbConfigCategory feel = builder.category("feel", "config.passableleaves.category.feel", UiIcons.FEATHER);
         builder.decimal(
             feel,
             "config.passableleaves.horizontalDamping",
@@ -79,7 +80,7 @@ public class PassableConfigProvider implements ConfigScreenProvider {
             1.0F,
             0.05F);
 
-        ConfigCategory sound = builder.category("sound", "config.passableleaves.category.sound", UiIcons.NOTEBLOCK);
+        MbConfigCategory sound = builder.category("sound", "config.passableleaves.category.sound", UiIcons.NOTEBLOCK);
         builder.integer(
             sound,
             "config.passableleaves.soundIntervalTicks",
