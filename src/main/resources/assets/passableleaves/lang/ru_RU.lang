@@ -4,6 +4,8 @@ config.passableleaves.category.feel=Движение
 config.passableleaves.category.sound=Звук
 config.passableleaves.enabled=Проходимая листва
 config.passableleaves.enabled.tooltip=Когда включено, листва теряет столкновение и замедляет или смягчает падение сущностей.
+config.passableleaves.debugLogging=Отладочные логи
+config.passableleaves.debugLogging.tooltip=Выводить отладочные сообщения в лог (по умолчанию выкл.).
 config.passableleaves.horizontalDamping=Горизонтальное замедление
 config.passableleaves.horizontalDamping.tooltip=Множитель горизонтального движения внутри листвы. Меньше значение — сильнее замедление.
 config.passableleaves.verticalDamping=Вертикальное замедление
@@ -20,6 +22,3 @@ config.passableleaves.soundPitch=Высота звука шагов
 config.passableleaves.soundPitch.tooltip=Высота звука шагов по траве.
 config.passableleaves.moveThreshold=Порог движения
 config.passableleaves.moveThreshold.tooltip=Минимальная горизонтальная скорость для воспроизведения звука шагов.
-
-config.passableleaves.debugLogging=Отладочные логи
-config.passableleaves.debugLogging.tooltip=Выводить отладочные сообщения в лог (по умолчанию выкл.).

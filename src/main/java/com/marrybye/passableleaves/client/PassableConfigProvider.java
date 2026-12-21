@@ -29,14 +29,14 @@ public class PassableConfigProvider implements MbConfigScreenProvider {
             "config.passableleaves.enabled.tooltip",
             () -> Config.enabled,
             value -> Config.enabled = value,
-            true);
+            Config.DEFAULT_ENABLED);
         builder.bool(
             general,
             "config.passableleaves.debugLogging",
             "config.passableleaves.debugLogging.tooltip",
             () -> Config.debugLogging,
             value -> Config.debugLogging = value,
-            false);
+            Config.DEFAULT_DEBUG_LOGGING);
 
         MbConfigCategory feel = builder.category("feel", "config.passableleaves.category.feel", UiIcons.FEATHER);
         builder.decimal(
@@ -45,40 +45,40 @@ public class PassableConfigProvider implements MbConfigScreenProvider {
             "config.passableleaves.horizontalDamping.tooltip",
             () -> (float) Config.horizontalDamping,
             value -> Config.horizontalDamping = value,
-            0.6F,
-            0.0F,
-            1.0F,
-            0.05F);
+            (float) Config.HORIZONTAL_DAMPING_DEFAULT,
+            (float) Config.HORIZONTAL_DAMPING_MIN,
+            (float) Config.HORIZONTAL_DAMPING_MAX,
+            (float) Config.HORIZONTAL_DAMPING_STEP);
         builder.decimal(
             feel,
             "config.passableleaves.verticalDamping",
             "config.passableleaves.verticalDamping.tooltip",
             () -> (float) Config.verticalDamping,
             value -> Config.verticalDamping = value,
-            0.6F,
-            0.0F,
-            1.0F,
-            0.05F);
+            (float) Config.VERTICAL_DAMPING_DEFAULT,
+            (float) Config.VERTICAL_DAMPING_MIN,
+            (float) Config.VERTICAL_DAMPING_MAX,
+            (float) Config.VERTICAL_DAMPING_STEP);
         builder.decimal(
             feel,
             "config.passableleaves.maxFallSpeed",
             "config.passableleaves.maxFallSpeed.tooltip",
             () -> (float) Config.maxFallSpeed,
             value -> Config.maxFallSpeed = value,
-            0.15F,
-            0.0F,
-            0.5F,
-            0.01F);
+            (float) Config.MAX_FALL_SPEED_DEFAULT,
+            (float) Config.MAX_FALL_SPEED_MIN,
+            (float) Config.MAX_FALL_SPEED_MAX,
+            (float) Config.MAX_FALL_SPEED_STEP);
         builder.decimal(
             feel,
             "config.passableleaves.fallDistanceMultiplier",
             "config.passableleaves.fallDistanceMultiplier.tooltip",
             () -> (float) Config.fallDistanceMultiplier,
             value -> Config.fallDistanceMultiplier = value,
-            0.0F,
-            0.0F,
-            1.0F,
-            0.05F);
+            (float) Config.FALL_DISTANCE_MULTIPLIER_DEFAULT,
+            (float) Config.FALL_DISTANCE_MULTIPLIER_MIN,
+            (float) Config.FALL_DISTANCE_MULTIPLIER_MAX,
+            (float) Config.FALL_DISTANCE_MULTIPLIER_STEP);
 
         MbConfigCategory sound = builder.category("sound", "config.passableleaves.category.sound", UiIcons.NOTEBLOCK);
         builder.integer(
@@ -87,39 +87,39 @@ public class PassableConfigProvider implements MbConfigScreenProvider {
             "config.passableleaves.soundIntervalTicks.tooltip",
             () -> Config.soundIntervalTicks,
             value -> Config.soundIntervalTicks = value,
-            6,
-            1,
-            200);
+            Config.SOUND_INTERVAL_TICKS_DEFAULT,
+            Config.SOUND_INTERVAL_TICKS_MIN,
+            Config.SOUND_INTERVAL_TICKS_MAX);
         builder.decimal(
             sound,
             "config.passableleaves.soundVolume",
             "config.passableleaves.soundVolume.tooltip",
             () -> (float) Config.soundVolume,
             value -> Config.soundVolume = value,
-            0.15F,
-            0.0F,
-            1.0F,
-            0.01F);
+            (float) Config.SOUND_VOLUME_DEFAULT,
+            (float) Config.SOUND_VOLUME_MIN,
+            (float) Config.SOUND_VOLUME_MAX,
+            (float) Config.SOUND_VOLUME_STEP);
         builder.decimal(
             sound,
             "config.passableleaves.soundPitch",
             "config.passableleaves.soundPitch.tooltip",
             () -> (float) Config.soundPitch,
             value -> Config.soundPitch = value,
-            0.8F,
-            0.5F,
-            2.0F,
-            0.05F);
+            (float) Config.SOUND_PITCH_DEFAULT,
+            (float) Config.SOUND_PITCH_MIN,
+            (float) Config.SOUND_PITCH_MAX,
+            (float) Config.SOUND_PITCH_STEP);
         builder.decimal(
             sound,
             "config.passableleaves.moveThreshold",
             "config.passableleaves.moveThreshold.tooltip",
             () -> (float) Config.moveThreshold,
             value -> Config.moveThreshold = value,
-            0.02F,
-            0.0F,
-            0.2F,
-            0.01F);
+            (float) Config.MOVE_THRESHOLD_DEFAULT,
+            (float) Config.MOVE_THRESHOLD_MIN,
+            (float) Config.MOVE_THRESHOLD_MAX,
+            (float) Config.MOVE_THRESHOLD_STEP);
 
         builder.onSave(Config::save);
     }

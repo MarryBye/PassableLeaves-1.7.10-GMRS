@@ -13,11 +13,13 @@ import net.minecraft.world.World;
 import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 
 import com.marrybye.passableleaves.Config;
+import com.marrybye.passableleaves.PassableLeaves;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
- * Handles everything that happens once an entity is <i>inside</i> a leaf block (collision is removed by the coremod):
+ * Handles everything that happens once an entity is <i>inside</i> a leaf block (collision is removed by the block
+ * Mixin):
  * <ul>
  * <li>slows horizontal movement ("pushing through" leaves),</li>
  * <li>caps/damps downward speed and cancels fall damage ("leaves catch you"),</li>
@@ -84,6 +86,13 @@ public class LeafBehaviorHandler {
             return;
         }
         lastStepTick.put(player, Integer.valueOf(now));
+
+        PassableLeaves.debug(
+            "Playing leaf footstep for {} at ({}, {}, {})",
+            player.getCommandSenderName(),
+            player.posX,
+            player.posY,
+            player.posZ);
 
         // "step.grass" is the vanilla grass footstep sound event (the standard walking-on-grass sound).
         player.worldObj.playSoundEffect(

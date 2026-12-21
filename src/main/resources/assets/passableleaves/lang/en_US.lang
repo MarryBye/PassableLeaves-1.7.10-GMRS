@@ -4,6 +4,8 @@ config.passableleaves.category.feel=Movement
 config.passableleaves.category.sound=Sound
 config.passableleaves.enabled=Passable Leaves
 config.passableleaves.enabled.tooltip=When enabled, leaves lose their collision box and slow or cushion entities.
+config.passableleaves.debugLogging=Debug Logging
+config.passableleaves.debugLogging.tooltip=Write diagnostic messages to the log (off by default).
 config.passableleaves.horizontalDamping=Horizontal Damping
 config.passableleaves.horizontalDamping.tooltip=Horizontal motion multiplier while inside leaves. Lower values slow the entity more.
 config.passableleaves.verticalDamping=Vertical Damping
@@ -20,6 +22,3 @@ config.passableleaves.soundPitch=Footstep Pitch
 config.passableleaves.soundPitch.tooltip=Pitch of the grass footstep sound.
 config.passableleaves.moveThreshold=Movement Threshold
 config.passableleaves.moveThreshold.tooltip=Minimum horizontal speed required to play the footstep sound.
-
-config.passableleaves.debugLogging=Debug Logging
-config.passableleaves.debugLogging.tooltip=Write diagnostic messages to the log (off by default).

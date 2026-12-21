@@ -1,36 +1,32 @@
 # Passable Leaves
 
-Passable leaves for Minecraft 1.7.10 on the GT New Horizons stack.
+Passable leaves for Minecraft 1.7.10.
 
 Players and mobs walk through leaves. Leaves slow movement, cushion falls so there is no fall damage, and play the grass footstep sound. Implemented as a small Mixin on `Block#getCollisionBoundingBoxFromPool`.
 
 ## Requirements
 
-Passable Leaves runs on Minecraft 1.7.10 with Forge 10.13.4.1614 and the GT New Horizons runtime stack. Every entry
-below is mandatory: the mod does not work without it.
+Passable Leaves runs on Minecraft 1.7.10 with Forge 10.13.4.1614. Every entry below is mandatory.
 
 | Dependency | Minimum version | Manual download |
 | --- | --- | --- |
 | Minecraft Forge | 10.13.4.1614 | [Forge 1.7.10 downloads](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.7.10.html) |
-| lwjgl3ify | 3.1.1 | [Modrinth](https://modrinth.com/mod/lwjgl3ify) |
-| UniMixins | 0.3.2-all | [Modrinth](https://modrinth.com/mod/unimixins) |
-| GTNHLib | 0.12.17 | [Modrinth](https://modrinth.com/mod/gtnhlib) |
-| Hodgepodge | 2.8.23 | [Modrinth](https://modrinth.com/mod/hodgepodge) |
-| Angelica | 2.2.52 | [Modrinth](https://modrinth.com/mod/angelica) |
+| UniMixins | 0.3.2 | [GitHub releases](https://github.com/LegacyModdingMC/UniMixins/releases) |
 | MBUI | 2.1.0 | [GitHub releases](https://github.com/MarryBye/MBUI-1.7.10-GMRS/releases) |
 
-lwjgl3ify provides the Java 25 runtime and UniMixins provides Mixin; neither can be skipped. MBUI is our own
-library, so download the release jar rather than adding it as a Gradle dependency.
+UniMixins provides Mixin. MBUI provides the in-game configuration screen and declares its own runtime library dependency. Gradle resolves that dependency transitively.
+
+## Compatible mods
+
+Passable Leaves has no known conflicts with Forge 1.7.10 mods. The Mixin targets leaf-material blocks only. Tested with MBUI 2.1.0.
 
 ## Installation
 
 ### From a release
 
-1. Download `PassableLeaves-<version>-1.7.10-GMRS.jar` from
-   [Releases](https://github.com/MarryBye/PassableLeaves-1.7.10-GMRS/releases). The plain jar is the playable one; the
-   `-dev` and `-sources` jars are not.
+1. Download `PassableLeaves-<version>-1.7.10-GMRS.jar` from [Releases](https://github.com/MarryBye/PassableLeaves-1.7.10-GMRS/releases). The plain jar is the playable one. The `-dev` and `-sources` jars are not playable.
 2. Put it in the `mods/` folder of the instance.
-3. Add every dependency from the table above to the same `mods/` folder.
+3. Add every dependency from the table above to the same `mods/` folder. Install the dependencies listed on the MBUI release page as well.
 4. Start the game with Forge 1.7.10.
 
 ### From source
@@ -42,11 +38,9 @@ library, so download the release jar rather than adding it as a Gradle dependenc
    ./gradlew build
    ```
 
-3. The playable jar is written to `build/libs/` as `PassableLeaves-<version>-1.7.10-GMRS.jar`. Gradle resolves the
-   dependencies from `dependencies.gradle`; assets are part of the repository, so the build downloads nothing else.
-   Do not place dependency jars in `libs/`.
-4. `./gradlew runClient` starts a development client with the dependencies already on the classpath.
+3. The playable jar is written to `build/libs/` as `PassableLeaves-<version>-1.7.10-GMRS.jar`. Gradle resolves the dependencies from `dependencies.gradle`; assets are part of the repository, so the build downloads nothing else. Do not place dependency jars in `libs/`.
+4. `./gradlew runClient` starts a development client with the dependencies on the classpath.
 
 ## License
 
-See `LICENSE`.
+MIT. See [LICENSE](LICENSE).
