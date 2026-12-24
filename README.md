@@ -2,7 +2,22 @@
 
 Passable leaves for Minecraft 1.7.10.
 
-Players and mobs walk through leaves. Leaves slow movement, cushion falls so there is no fall damage, and play the grass footstep sound. Implemented as a small Mixin on `Block#getCollisionBoundingBoxFromPool`.
+Players and mobs walk through leaves. Leaves slow movement, cushion falls so there is no fall damage, and play the grass footstep sound. Flying players and spectators of Et Futurum Requiem are not slowed. Implemented as a small Mixin on `Block`.
+
+## Leather boots
+
+Leather boots carry their wearer on top of leaves. The way through stays open:
+
+- sneak to sink in;
+- fall from more than 2.5 blocks to plunge in, without fall damage;
+- walk in from the side or jump in from below;
+- hold jump inside to climb to the top.
+
+## Trailblazer
+
+Trailblazer is a chestplate enchantment with three levels. Each level removes a quarter of the slowdown in leaves and powder snow. It comes from the enchanting table, enchanted books and anvils. Snowfall adds the same enchantment for powder snow; with both mods installed there is only one, and `trailblazerEnchantmentId` of Passable Leaves counts.
+
+Both features have an option in the configuration screen. The enchantment id must be the same on the server and its clients.
 
 ## Requirements
 

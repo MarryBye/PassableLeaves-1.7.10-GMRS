@@ -38,6 +38,23 @@ public class PassableConfigProvider implements MbConfigScreenProvider {
             value -> Config.debugLogging = value,
             Config.DEFAULT_DEBUG_LOGGING);
 
+        builder.bool(
+            general,
+            "config.passableleaves.leatherBootsWalk",
+            "config.passableleaves.leatherBootsWalk.tooltip",
+            () -> Config.leatherBootsWalk,
+            value -> Config.leatherBootsWalk = value,
+            Config.DEFAULT_LEATHER_BOOTS_WALK);
+        builder.integer(
+            general,
+            "config.passableleaves.trailblazerEnchantmentId",
+            "config.passableleaves.trailblazerEnchantmentId.tooltip",
+            () -> Config.trailblazerEnchantmentId,
+            value -> Config.trailblazerEnchantmentId = value,
+            Config.TRAILBLAZER_ID_DEFAULT,
+            Config.TRAILBLAZER_ID_MIN,
+            Config.TRAILBLAZER_ID_MAX);
+
         MbConfigCategory feel = builder.category("feel", "config.passableleaves.category.feel", UiIcons.FEATHER);
         builder.decimal(
             feel,

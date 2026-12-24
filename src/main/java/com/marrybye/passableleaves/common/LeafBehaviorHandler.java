@@ -14,6 +14,7 @@ import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 
 import com.marrybye.passableleaves.Config;
 import com.marrybye.passableleaves.PassableLeaves;
+import com.marrybye.passableleaves.mixins.AccessorEntityLivingBase;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
@@ -32,6 +33,9 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
  */
 public class LeafBehaviorHandler {
 
+    /** Speed of a ladder after gravity, the one leather boots have in powder snow of modern Minecraft. */
+    private static final double CLIMB_SPEED = 0.1176D;
+
     /** Server-side per-player cooldown so footsteps play every N ticks instead of every tick. */
     private final WeakHashMap<Entity, Integer> lastStepTick = new WeakHashMap<Entity, Integer>();
 
@@ -46,6 +50,10 @@ public class LeafBehaviorHandler {
             return;
         }
 
+        if (movesFreely(entity)) {
+            return;
+        }
+
         if (!isInsideLeaves(entity)) {
             return;
         }
@@ -56,8 +64,9 @@ public class LeafBehaviorHandler {
         }
 
         // Slow horizontal movement (walking / pushing through leaves).
-        entity.motionX *= Config.horizontalDamping;
-        entity.motionZ *= Config.horizontalDamping;
+        double damping = EnchantmentTrailblazer.easeSlowdown(entity, Config.horizontalDamping);
+        entity.motionX *= damping;
+        entity.motionZ *= damping;
 
         // Cushion falls: damp and cap downward speed so the leaves "catch" the entity, then cancel fall damage.
         if (entity.motionY < 0.0D) {
@@ -67,13 +76,20 @@ public class LeafBehaviorHandler {
             }
             entity.fallDistance *= (float) Config.fallDistanceMultiplier;
         }
+
+        // Leather boots climb through leaves while the jump key is held.
+        if (entity.motionY < CLIMB_SPEED && LeafWalking.canWalkOnLeaves(entity)
+            && ((AccessorEntityLivingBase) entity).passableleaves$isJumping()) {
+            entity.motionY = CLIMB_SPEED;
+        }
+    }
+
+    /** Flying players pass leaves at full speed, and so do spectators, whom Et Futurum Requiem gives no clipping. */
+    private static boolean movesFreely(EntityLivingBase entity) {
+        return entity.noClip || entity instanceof EntityPlayer && ((EntityPlayer) entity).capabilities.isFlying;
     }
 
     private void tryPlayFootstep(EntityPlayer player) {
-        if (player.capabilities.isFlying) {
-            return;
-        }
-
         boolean moving = Math.abs(player.motionX) > Config.moveThreshold
             || Math.abs(player.motionZ) > Config.moveThreshold;
         if (!moving) {

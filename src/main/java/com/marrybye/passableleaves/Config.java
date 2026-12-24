@@ -2,7 +2,10 @@ package com.marrybye.passableleaves;
 
 import java.io.File;
 
+import net.minecraft.enchantment.Enchantment;
 import net.minecraftforge.common.config.Configuration;
+
+import com.marrybye.passableleaves.common.EnchantmentTrailblazer;
 
 public final class Config {
 
@@ -50,6 +53,12 @@ public final class Config {
     public static final double MOVE_THRESHOLD_MAX = 0.2D;
     public static final double MOVE_THRESHOLD_STEP = 0.01D;
 
+    public static final boolean DEFAULT_LEATHER_BOOTS_WALK = true;
+
+    public static final int TRAILBLAZER_ID_DEFAULT = EnchantmentTrailblazer.DEFAULT_ID;
+    public static final int TRAILBLAZER_ID_MIN = -1;
+    public static final int TRAILBLAZER_ID_MAX = Enchantment.enchantmentsList.length - 1;
+
     private static final String ENABLED_DESCRIPTION = "Master switch. When true, leaves lose collision and slow/cushion entities.";
     private static final String DEBUG_LOGGING_DESCRIPTION = "Write diagnostic messages to the log (off by default).";
     private static final String HORIZONTAL_DAMPING_DESCRIPTION = "Horizontal motion multiplier applied every tick an entity is inside leaves (0..1, lower = slower).";
@@ -60,6 +69,9 @@ public final class Config {
     private static final String SOUND_VOLUME_DESCRIPTION = "Volume of the grass footstep sound played while walking through leaves.";
     private static final String SOUND_PITCH_DESCRIPTION = "Pitch of the grass footstep sound.";
     private static final String MOVE_THRESHOLD_DESCRIPTION = "Minimum horizontal speed (blocks/tick) required to play the footstep sound.";
+
+    private static final String LEATHER_BOOTS_WALK_DESCRIPTION = "Leather boots let their wearer walk on top of leaves. Sneaking or a long fall still goes through.";
+    private static final String TRAILBLAZER_ID_DESCRIPTION = "Id of the Trailblazer enchantment, needs a restart. -1 = off. A taken id is replaced by a free one. Must be the same on the server and its clients.";
 
     private static Configuration configuration;
 
@@ -91,6 +103,12 @@ public final class Config {
 
     /** Minimum horizontal speed (blocks/tick) required to play the footstep sound. */
     public static double moveThreshold = MOVE_THRESHOLD_DEFAULT;
+
+    /** Leather boots let their wearer walk on top of leaves. */
+    public static boolean leatherBootsWalk = DEFAULT_LEATHER_BOOTS_WALK;
+
+    /** Id of the Trailblazer enchantment, -1 turns it off. */
+    public static int trailblazerEnchantmentId = TRAILBLAZER_ID_DEFAULT;
 
     private Config() {}
 
@@ -151,12 +169,23 @@ public final class Config {
             MOVE_THRESHOLD_MAX,
             MOVE_THRESHOLD_DESCRIPTION);
 
+        leatherBootsWalk = configuration
+            .getBoolean("leatherBootsWalk", CATEGORY, DEFAULT_LEATHER_BOOTS_WALK, LEATHER_BOOTS_WALK_DESCRIPTION);
+        trailblazerEnchantmentId = configuration.getInt(
+            "trailblazerEnchantmentId",
+            CATEGORY,
+            TRAILBLAZER_ID_DEFAULT,
+            TRAILBLAZER_ID_MIN,
+            TRAILBLAZER_ID_MAX,
+            TRAILBLAZER_ID_DESCRIPTION);
+
         if (configuration.hasChanged()) {
             configuration.save();
         }
         PassableLeaves.debug(
             "Loaded configuration: enabled={}, debugLogging={}, horizontalDamping={}, verticalDamping={}, maxFallSpeed={}, "
-                + "fallDistanceMultiplier={}, soundIntervalTicks={}, soundVolume={}, soundPitch={}, moveThreshold={}",
+                + "fallDistanceMultiplier={}, soundIntervalTicks={}, soundVolume={}, soundPitch={}, moveThreshold={}, "
+                + "leatherBootsWalk={}, trailblazerEnchantmentId={}",
             enabled,
             debugLogging,
             horizontalDamping,
@@ -166,7 +195,9 @@ public final class Config {
             soundIntervalTicks,
             soundVolume,
             soundPitch,
-            moveThreshold);
+            moveThreshold,
+            leatherBootsWalk,
+            trailblazerEnchantmentId);
     }
 
     public static void save() {
@@ -192,6 +223,12 @@ public final class Config {
         writeDouble("soundVolume", SOUND_VOLUME_DEFAULT, SOUND_VOLUME_DESCRIPTION, soundVolume);
         writeDouble("soundPitch", SOUND_PITCH_DEFAULT, SOUND_PITCH_DESCRIPTION, soundPitch);
         writeDouble("moveThreshold", MOVE_THRESHOLD_DEFAULT, MOVE_THRESHOLD_DESCRIPTION, moveThreshold);
+        writeBoolean("leatherBootsWalk", DEFAULT_LEATHER_BOOTS_WALK, LEATHER_BOOTS_WALK_DESCRIPTION, leatherBootsWalk);
+        writeInt(
+            "trailblazerEnchantmentId",
+            TRAILBLAZER_ID_DEFAULT,
+            TRAILBLAZER_ID_DESCRIPTION,
+            trailblazerEnchantmentId);
 
         configuration.save();
         PassableLeaves.debug("Saved configuration.");
