@@ -2,7 +2,7 @@
 
 Passable leaves for Minecraft 1.7.10.
 
-Players and mobs walk through leaves. Leaves slow movement, cushion falls so there is no fall damage, and play the grass footstep sound. Flying players and spectators of Et Futurum Requiem are not slowed. Implemented as a small Mixin on `Block`.
+Players and mobs walk through leaves. Leaves slow movement, cushion falls so there is no fall damage, and play the grass footstep sound. Flying players and spectators of Et Futurum Requiem are not slowed. A single snow layer on leaves does not stop anyone either; thicker snow stays solid. Implemented as small Mixins on `Block` and `BlockSnow`.
 
 ## Leather boots
 
